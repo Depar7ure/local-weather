@@ -152,6 +152,62 @@ async function publicState(service) {
   };
 }
 
+/**
+ * Editable QWeather settings for the desktop configuration page. Only public
+ * metadata and presence flags cross the boundary; the API key and JWT private
+ * key are never read back into the response.
+ */
+async function publicSettings(service) {
+  const status = await service.status();
+  const q = status.qweather || {};
+  return {
+    provider: status.provider,
+    apiHost: q.apiHost || '',
+    authType: q.authType === 'apikey' ? 'apikey' : 'jwt',
+    keyId: q.keyId || '',
+    projectId: q.projectId || '',
+    developerId: q.developerId || '',
+    publicKeyPem: q.publicKeyPem || '',
+    hasApiKey: Boolean(q.hasApiKey),
+    hasPrivateKey: Boolean(q.hasPrivateKey),
+    configured: Boolean(q.configured),
+  };
+}
+
+async function settingsPayload(service) {
+  return {
+    ok: true,
+    settings: await publicSettings(service),
+    state: await publicState(service),
+  };
+}
+
+function draftSettings(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    throw new WeatherError('设置内容无效。', 'bad-request');
+  }
+  const patch = {};
+  for (const key of ['apiHost', 'authType', 'keyId', 'projectId', 'developerId']) {
+    if (body[key] === undefined) continue;
+    if (typeof body[key] !== 'string') {
+      throw new WeatherError(`设置字段 ${key} 格式无效。`, 'bad-request');
+    }
+    if (key === 'authType') {
+      const value = body[key].trim().toLowerCase();
+      if (value !== 'jwt' && value !== 'apikey') {
+        throw new WeatherError('认证方式无效。', 'bad-request');
+      }
+      patch.authType = value;
+    } else {
+      patch[key] = cleanText(body[key], key === 'apiHost' ? 253 : 100);
+    }
+  }
+  if (!Object.keys(patch).length) {
+    throw new WeatherError('没有可保存的设置。', 'bad-request');
+  }
+  return patch;
+}
+
 function normalizeIncomingPlace(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new WeatherError('地点信息无效。', 'invalid-location');
@@ -250,7 +306,120 @@ export function createDesktopRoutes(service) {
     },
   };
 
-  return [stateRoute, weatherRoute, searchRoute, locationRoute];
+  const settingsRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/settings`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method === 'GET') {
+        return respond(res, async () => {
+          sendJson(res, 200, await settingsPayload(service));
+        });
+      }
+      if (req.method === 'POST') {
+        return respond(res, async () => {
+          const body = await readJsonBody(req);
+          service.saveQWeatherSettings(draftSettings(body));
+          sendJson(res, 200, await settingsPayload(service));
+        });
+      }
+      return methodNotAllowed(res, 'GET, POST');
+    },
+  };
+
+  const providerRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/provider`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+      return respond(res, async () => {
+        const body = await readJsonBody(req);
+        if (body?.provider !== 'open-meteo' && body?.provider !== 'qweather') {
+          throw new WeatherError('不支持的数据源。', 'invalid-provider');
+        }
+        service.setProvider(body.provider);
+        sendJson(res, 200, await settingsPayload(service));
+      });
+    },
+  };
+
+  const keyPairRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/qweather/key-pair`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+      return respond(res, async () => {
+        await service.generateQWeatherKey();
+        sendJson(res, 200, await settingsPayload(service));
+      });
+    },
+  };
+
+  const apiKeyRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/qweather/api-key`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+      return respond(res, async () => {
+        const body = await readJsonBody(req);
+        const apiKey = typeof body?.apiKey === 'string' ? body.apiKey.trim() : '';
+        if (!apiKey) throw new WeatherError('API KEY 不能为空。', 'bad-request');
+        if (apiKey.length > 1024) throw new WeatherError('API KEY 过长。', 'bad-request');
+        await service.saveQWeatherSecrets({ apiKey });
+        sendJson(res, 200, await settingsPayload(service));
+      });
+    },
+  };
+
+  const verifyRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/qweather/verify`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+      return respond(res, async () => {
+        const result = await service.verifyQWeather({});
+        const payload = await settingsPayload(service);
+        sendJson(res, 200, { ...payload, place: result?.place || '' });
+      });
+    },
+  };
+
+  const clearRoute = {
+    kind: 'exact',
+    path: `${API_BASE}/qweather/clear`,
+    auth: 'required',
+    handler: (req, res) => {
+      if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+      return respond(res, async () => {
+        await service.clearQWeatherSecrets();
+        let payload = await settingsPayload(service);
+        let switchedToOpenMeteo = false;
+        if (payload.settings.provider === 'qweather' && !payload.settings.configured) {
+          service.setProvider('open-meteo');
+          payload = await settingsPayload(service);
+          switchedToOpenMeteo = true;
+        }
+        sendJson(res, 200, { ...payload, switchedToOpenMeteo });
+      });
+    },
+  };
+
+  return [
+    stateRoute,
+    weatherRoute,
+    searchRoute,
+    locationRoute,
+    settingsRoute,
+    providerRoute,
+    keyPairRoute,
+    apiKeyRoute,
+    verifyRoute,
+    clearRoute,
+  ];
 }
 
 export function apply(ctx) {

@@ -73,16 +73,17 @@ dsh plugin --profile web add /root/.dsh/dsh-go/plugins/local-weather
 ### 桌面适配层（不修改 lib/core）
 
 - 左侧栏新增「天气」入口（英文界面为 Weather），点击后在中央主区域打开随身天气页面。
-- `desktop.js` 是新的 Host 侧适配模块：通过同源的 `/api/local-weather/state`、`/weather`、`/search`、`/location` 路由调用原有 `createWeatherService()`，路由要求已认证的页面。它只返回界面需要的公开状态，不返回 API KEY、私钥或其他敏感字段。
+- `desktop.js` 是新的 Host 侧适配模块：通过同源的 `/api/local-weather/*` 路由调用原有 `createWeatherService()`（状态/天气/搜索/地点、设置、数据源切换、密钥对生成、API KEY、连接测试与清除），路由要求已认证的页面。它只返回界面需要的公开状态和凭据是否已保存的布尔标记，不返回 API KEY、私钥或其他敏感字段。
 - `client.js` 是新的 Client 模块：注册 `sidebar.panellist` 与 `main` 槽位，使用 DSH 的 `--dsw-alias-*` 主题变量和中英文界面，不导入任何 DSH Client 内部组件。
 - 桌面页面与 `weather_query` 共用 `weather-plugin/state.json`；在页面中选择的城市会成为 `weather_query` 未指定地点时的默认城市。
 - 页面提供当前实况、体感、湿度、风、阵风、降水、气压、未来三天预报、刷新、城市搜索与经纬度查询。常用城市按钮内置坐标，不依赖地理编码接口；Open-Meteo 地理编码域名暂时不可达时仍可直接查看常用城市天气。
-- Windows 桌面页面目前只读取现有数据源配置（默认 Open-Meteo），不提供和风凭据编辑界面；和风天气仍可通过下节环境变量配置后显示。
+- 天气页面右上角的「数据源」按钮打开可视化设置页：可切换 Open-Meteo / 和风天气，填写 API Host，选择 JWT（推荐）或 API KEY 认证。JWT 模式可在界面生成 Ed25519 密钥对、查看并复制公钥 PEM、填写 `kid` / `sub` / `iss`；API KEY 以密码掩码输入且保存后不回显；还提供「检查连接」和带二次确认的「清除和风凭据」。
+- API KEY 与 JWT 私钥只写入 `credentials` 服务（不可用时回退原有本机密钥文件），状态 JSON 只保存非敏感字段；桌面界面与 `weather_query` 立即共用更新后的数据源配置。环境变量仍可覆盖对应设置，适合高级配置或自动化场景。
 - 原始 `lib/index.js`、`lib/core/*`、`lib/mcp.js` 和手机 dsh-go 的注册保持原样。
 
 在 DSH Desktop 的插件页面添加这个本地插件目录（或复制整个 `local-weather` 目录到 Windows 后安装）。修改适配层后，在插件管理器中先停用再启用 `local-weather` 这个 bundle 即可触发重载，无需重启整个应用。工具与页面默认使用 Open-Meteo，无需任何配置。
 
-若在 Windows 上使用和风天气，可通过环境变量配置（重启 DSH Desktop 后生效）：
+除桌面界面的可视化配置外，在 Windows 上也可通过环境变量配置（重启 DSH Desktop 后生效）：
 
 ```text
 WEATHER_PROVIDER=qweather

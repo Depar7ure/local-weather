@@ -7,6 +7,8 @@
 - Show current conditions, feels-like temperature, humidity, wind, gusts, precipitation, pressure and a three-day forecast.
 - Support quick cities, city-name search, refresh, and latitude / longitude lookup. Share the selected city with `weather_query`.
 - Localize the desktop page in Simplified Chinese and English, with accessible live status announcements and theme-token styling.
+- Add a visual **Sources / 数据源** settings page: switch between Open-Meteo and QWeather, edit the API Host and JWT metadata, generate and copy an Ed25519 public key, save or replace an API key behind a masked input, test the connection, and clear stored QWeather credentials with confirmation.
+- Add authenticated desktop adapter routes for those operations. API keys and JWT private keys stay in the credential service and are never returned to the interface or written to the state JSON.
 
 ## 1.0.1
 

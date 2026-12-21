@@ -62,6 +62,78 @@ window.__ModuleLoader__.load({
       stateErrorBody: '桌面端适配层可能尚未加载完成，请重试。',
       serverUnreachable: '无法连接天气插件的本地服务，请确认 local-weather 已启用后重试。',
       weatherLoaded: '天气已更新：',
+      sources: '数据源',
+      backToWeather: '返回天气',
+      sourcesTitle: '天气数据源',
+      sourcesSubtitle: '选择正在使用的天气数据源，并在下面配置和风天气的 API Host、JWT 或 API KEY。',
+      sourcesLoading: '正在读取数据源设置…',
+      settingsLoadError: '无法读取数据源设置',
+      sourceChoiceLabel: '天气数据源选择',
+      usingSource: '正在使用',
+      openMeteoDesc: '免密钥，开箱即用。',
+      qweatherDesc: '需要和风天气控制台分配的 API Host，以及 JWT 或 API KEY 凭据。',
+      qweatherConfigured: '配置完整',
+      qweatherNotConfigured: '尚未配置完整',
+      qweatherSwitchBlocked: '请先填写并保存 API Host 和凭据，配置完整后即可切换到和风天气。',
+      sourceSwitched: '已切换数据源：',
+      qweatherSettings: '和风天气设置',
+      qweatherSettingsHint: 'API Host、凭据 ID、项目 ID、开发者 ID 和公钥保存在状态文件中；API KEY 与 JWT 私钥只保存在本机凭据存储中，不会出现在 API 响应或界面上。',
+      authMethod: '认证方式',
+      authJwt: 'JWT（推荐）',
+      authApiKey: 'API KEY',
+      authJwtHint: '在本机生成 Ed25519 密钥对，私钥只留在本机；把公钥添加到和风天气控制台的 JWT 凭据中。',
+      authApiKeyHint: '输入和风天气控制台创建的 API KEY。保存后界面只显示“已保存”，不会再回显密钥。',
+      apiHost: 'API Host',
+      apiHostHint: '填写和风天气控制台分配给你的独立域名，例如 abcxyz.qweatherapi.com。',
+      keyId: '凭据 ID（kid）',
+      projectId: '项目 ID（sub）',
+      developerId: '开发者 ID（iss）',
+      developerIdPlaceholder: 'Q 开头的开发者 ID',
+      saveSettings: '保存设置',
+      saving: '保存中…',
+      settingsSaved: '和风天气设置已保存。',
+      settingsAndApiKeySaved: '设置和 API KEY 已保存。',
+      jwtKeysTitle: 'JWT 签名密钥',
+      privateKeySaved: 'JWT 私钥已保存',
+      privateKeyMissing: 'JWT 私钥未生成',
+      generateKey: '生成新密钥',
+      generatingKey: '正在生成…',
+      generateKeyHint: '生成新密钥会替换本机现有私钥，并使之前上传到和风控制台的公钥失效；需要重新上传新公钥。',
+      publicKeyLabel: '公钥（PEM）',
+      publicKeyPlaceholder: '尚未生成密钥。点击“生成新密钥”后，这里会显示可复制到和风控制台的公钥。',
+      copyPublicKey: '复制公钥',
+      copied: '已复制',
+      copyFailed: '复制失败，请手动选择文本框中的公钥复制。',
+      keyGenerated: '新密钥已生成。请复制公钥并添加到和风天气控制台。',
+      apiKeyLabel: 'API KEY',
+      apiKeyPlaceholder: '输入新的 API KEY',
+      apiKeyPlaceholderSaved: 'API KEY 已保存；输入新的 KEY 可替换',
+      apiKeySavedLabel: 'API KEY 已保存',
+      apiKeyMissingLabel: 'API KEY 未保存',
+      show: '显示',
+      hide: '隐藏',
+      saveApiKey: '保存 API KEY',
+      savingKey: '保存中…',
+      apiKeySaved: 'API KEY 已保存到本机。',
+      apiKeyRequired: '请先输入 API KEY。',
+      statusSummaryLabel: '凭据状态',
+      configuredLabel: '配置完整',
+      notConfiguredLabel: '未配置完整',
+      verify: '检查连接',
+      verifying: '正在检查连接…',
+      verifyHint: '会先保存当前表单，再请求一次和风城市搜索和天气；需要已配置完整的 API Host 与凭据。',
+      verifyNeedsConfig: '配置尚不完整：请填写 API Host，并生成 JWT 密钥后填写 kid / sub / iss，或保存 API KEY。',
+      verifyOk: '连接正常。',
+      verifyOkDetail: '已连通和风天气，测试地点：',
+      requestFailed: '请求失败，请稍后重试。',
+      clearCredentials: '清除和风凭据',
+      confirmClearText: '将删除本机保存的和风 API KEY 与 JWT 私钥，且无法撤销。',
+      confirmClear: '确认清除',
+      cancel: '取消',
+      clearing: '正在清除…',
+      credentialsCleared: '和风凭据已清除。',
+      credentialsClearedWithSwitch: '和风凭据已清除，已自动切回 Open-Meteo。',
+      securityNote: '安全说明：API KEY 与 JWT 私钥不会写入状态 JSON，也不会返回给桌面界面。',
       updatedAt: '更新于',
       observedAt: '观测时间',
       feelsLike: '体感',
@@ -125,6 +197,78 @@ window.__ModuleLoader__.load({
       stateErrorBody: 'The desktop adapter may still be loading. Please retry.',
       serverUnreachable: 'Could not reach the local weather service. Check that local-weather is enabled and try again.',
       weatherLoaded: 'Weather updated:',
+      sources: 'Sources',
+      backToWeather: 'Back to weather',
+      sourcesTitle: 'Weather sources',
+      sourcesSubtitle: 'Choose the active weather source and configure QWeather with an API Host plus JWT or API KEY credentials.',
+      sourcesLoading: 'Loading weather source settings…',
+      settingsLoadError: 'Could not load weather source settings',
+      sourceChoiceLabel: 'Weather source selection',
+      usingSource: 'In use',
+      openMeteoDesc: 'No key required. Ready to use out of the box.',
+      qweatherDesc: 'Requires the API Host assigned by the QWeather console plus JWT or API KEY credentials.',
+      qweatherConfigured: 'Fully configured',
+      qweatherNotConfigured: 'Not fully configured',
+      qweatherSwitchBlocked: 'Fill in and save the API Host and credentials first; QWeather unlocks once the configuration is complete.',
+      sourceSwitched: 'Active source:',
+      qweatherSettings: 'QWeather settings',
+      qweatherSettingsHint: 'The API Host, credential ID, project ID, developer ID and public key live in the state file; the API key and JWT private key stay in the local credential store and are never shown in API responses or the interface.',
+      authMethod: 'Authentication',
+      authJwt: 'JWT (recommended)',
+      authApiKey: 'API KEY',
+      authJwtHint: 'Generate an Ed25519 key pair on this device. The private key stays here; add the public key to the JWT credential in the QWeather console.',
+      authApiKeyHint: 'Enter the API key created in the QWeather console. After saving, the page only shows “Saved” and never echoes the key again.',
+      apiHost: 'API Host',
+      apiHostHint: 'Use the dedicated domain assigned in the QWeather console, for example abcxyz.qweatherapi.com.',
+      keyId: 'Credential ID (kid)',
+      projectId: 'Project ID (sub)',
+      developerId: 'Developer ID (iss)',
+      developerIdPlaceholder: 'Developer ID starting with Q',
+      saveSettings: 'Save settings',
+      saving: 'Saving…',
+      settingsSaved: 'QWeather settings saved.',
+      settingsAndApiKeySaved: 'Settings and API key saved.',
+      jwtKeysTitle: 'JWT signing key',
+      privateKeySaved: 'JWT private key saved',
+      privateKeyMissing: 'JWT private key not generated',
+      generateKey: 'Generate new key',
+      generatingKey: 'Generating…',
+      generateKeyHint: 'Generating a new key replaces the private key on this device and invalidates the public key previously added to the QWeather console. Upload the new public key again.',
+      publicKeyLabel: 'Public key (PEM)',
+      publicKeyPlaceholder: 'No key yet. Click “Generate new key” to get the public key to copy into the QWeather console.',
+      copyPublicKey: 'Copy public key',
+      copied: 'Copied',
+      copyFailed: 'Copy failed. Select the public key in the text box and copy it manually.',
+      keyGenerated: 'A new key pair was generated. Copy the public key into the QWeather console.',
+      apiKeyLabel: 'API KEY',
+      apiKeyPlaceholder: 'Enter a new API key',
+      apiKeyPlaceholderSaved: 'API key saved; enter a new key to replace it',
+      apiKeySavedLabel: 'API key saved',
+      apiKeyMissingLabel: 'API key not saved',
+      show: 'Show',
+      hide: 'Hide',
+      saveApiKey: 'Save API key',
+      savingKey: 'Saving…',
+      apiKeySaved: 'API key saved locally.',
+      apiKeyRequired: 'Enter an API key first.',
+      statusSummaryLabel: 'Credential status',
+      configuredLabel: 'Fully configured',
+      notConfiguredLabel: 'Not fully configured',
+      verify: 'Check connection',
+      verifying: 'Checking connection…',
+      verifyHint: 'Saves the current form first, then makes one QWeather city-search and weather request. Requires a complete API Host and credentials.',
+      verifyNeedsConfig: 'The configuration is incomplete: enter the API Host, generate a JWT key and fill in kid / sub / iss, or save an API key.',
+      verifyOk: 'Connection works.',
+      verifyOkDetail: 'QWeather responded. Test place:',
+      requestFailed: 'Request failed. Please try again.',
+      clearCredentials: 'Clear QWeather credentials',
+      confirmClearText: 'This removes the QWeather API key and JWT private key stored on this device. It cannot be undone.',
+      confirmClear: 'Confirm clear',
+      cancel: 'Cancel',
+      clearing: 'Clearing…',
+      credentialsCleared: 'QWeather credentials cleared.',
+      credentialsClearedWithSwitch: 'QWeather credentials cleared. Switched back to Open-Meteo.',
+      securityNote: 'Security note: the API key and JWT private key are never written to the state JSON or returned to the desktop interface.',
       updatedAt: 'Updated',
       observedAt: 'Observed',
       feelsLike: 'Feels like',
@@ -332,6 +476,13 @@ window.__ModuleLoader__.load({
       return error.message || t('serverUnreachable');
     }
 
+    function settingsErrorText(error, t) {
+      if (!error) return t('requestFailed');
+      if (!error.code || error.status === 401 || error.status === 403) return t('serverUnreachable');
+      if (error.code === 'network' || error.code === 'timeout') return t('weatherErrorNetwork');
+      return error.message || t('requestFailed');
+    }
+
     async function requestJson(path, options = {}) {
       const method = options.method || 'GET';
       const body = options.body === undefined ? undefined : JSON.stringify(options.body);
@@ -404,6 +555,25 @@ window.__ModuleLoader__.load({
       }
       if (name === 'chevron') {
         return h('svg', common, h('path', { d: 'm9 6 6 6-6 6' }));
+      }
+      if (name === 'arrowLeft') {
+        return h('svg', common,
+          h('path', { d: 'M19 12H5' }),
+          h('path', { d: 'm12 19-7-7 7-7' }));
+      }
+      if (name === 'check') {
+        return h('svg', common, h('path', { d: 'M20 6 9 17l-5-5' }));
+      }
+      if (name === 'copy') {
+        return h('svg', common,
+          h('rect', { x: 9, y: 9, width: 11, height: 11, rx: 2 }),
+          h('path', { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }));
+      }
+      if (name === 'settings') {
+        return h('svg', common,
+          h('path', { d: 'M4 7h8' }), h('path', { d: 'M16 7h4' }), h('circle', { cx: 14, cy: 7, r: 2.2 }),
+          h('path', { d: 'M4 12h3' }), h('path', { d: 'M11 12h9' }), h('circle', { cx: 9, cy: 12, r: 2.2 }),
+          h('path', { d: 'M4 17h9' }), h('path', { d: 'M17 17h3' }), h('circle', { cx: 15, cy: 17, r: 2.2 }));
       }
       return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }));
     }
@@ -712,9 +882,26 @@ window.__ModuleLoader__.load({
       const [latitude, setLatitude] = useState('');
       const [longitude, setLongitude] = useState('');
       const [coordError, setCoordError] = useState(null);
+      const [sourcesOpen, setSourcesOpen] = useState(false);
       const searchController = useRef(null);
       const searchSeq = useRef(0);
       const searchInput = useRef(null);
+      const sourcesButtonRef = useRef(null);
+      const rootRef = useRef(null);
+      const wasSourcesOpen = useRef(false);
+
+      useEffect(() => {
+        if (rootRef.current) {
+          try { rootRef.current.scrollTo({ top: 0 }); } catch {}
+        }
+        const returning = !sourcesOpen && wasSourcesOpen.current;
+        wasSourcesOpen.current = sourcesOpen;
+        if (returning) {
+          try {
+            if (sourcesButtonRef.current) sourcesButtonRef.current.focus({ preventScroll: true });
+          } catch {}
+        }
+      }, [sourcesOpen]);
 
       useEffect(() => {
         let cancelled = false;
@@ -873,6 +1060,7 @@ window.__ModuleLoader__.load({
       } else if (searchStatus === 'success' && searchResults.length > 0) {
         announcement = `${announcement} ${t('searchResultsFound')} ${searchResults.length}`.trim();
       }
+      if (sourcesOpen) announcement = '';
 
       const cityBar = h('section', { className: 'lw-citybar', 'aria-label': t('searchAria') },
         h('form', { className: 'lw-searchRow', role: 'search', onSubmit: handleSearch },
@@ -1030,7 +1218,7 @@ window.__ModuleLoader__.load({
 
       const activeProvider = state ? providerName(state.provider, t) : '';
 
-      return h('div', { className: 'lw-root' },
+      return h('div', { className: 'lw-root', ref: rootRef },
         h('div', { className: 'lw-shell' },
           h('div', {
             className: 'lw-srOnly',
@@ -1049,26 +1237,577 @@ window.__ModuleLoader__.load({
                 className: 'lw-sourcePill',
                 title: `${t('sourceLabel')}: ${activeProvider}`,
               }, h('span', { className: 'lw-sourceDot', 'aria-hidden': 'true' }), activeProvider) : null,
-              h('button', {
-                type: 'button',
-                className: 'lw-button',
-                disabled: !location,
-                'aria-disabled': loadingLocationWeather ? 'true' : undefined,
-                onClick: () => {
-                  if (!location || loadingLocationWeather) return;
-                  setRefreshTick((value) => value + 1);
+              sourcesOpen
+                ? h('button', {
+                  type: 'button',
+                  className: 'lw-button',
+                  onClick: () => setSourcesOpen(false),
                 },
+                h('span', { className: 'lw-buttonIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'arrowLeft', size: 15 })),
+                t('backToWeather'))
+                : h(React.Fragment, null,
+                  h('button', {
+                    ref: sourcesButtonRef,
+                    type: 'button',
+                    className: 'lw-button',
+                    onClick: () => setSourcesOpen(true),
+                  },
+                  h('span', { className: 'lw-buttonIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'settings', size: 15 })),
+                  t('sources')),
+                  h('button', {
+                    type: 'button',
+                    className: 'lw-button',
+                    disabled: !location,
+                    'aria-disabled': loadingLocationWeather ? 'true' : undefined,
+                    onClick: () => {
+                      if (!location || loadingLocationWeather) return;
+                      setRefreshTick((value) => value + 1);
+                    },
+                  },
+                  h('span', { className: loadingLocationWeather ? 'lw-buttonIcon lw-spinning' : 'lw-buttonIcon', 'aria-hidden': 'true' },
+                    h(Glyph, { name: 'refresh', size: 15 })),
+                  loadingLocationWeather ? t('refreshing') : t('refresh'))))),
+          sourcesOpen
+            ? h(SourcesPanel, {
+              t,
+              onStateUpdated: (nextState) => {
+                setState(nextState);
+                setStateStatus('ready');
               },
-              h('span', { className: loadingLocationWeather ? 'lw-buttonIcon lw-spinning' : 'lw-buttonIcon', 'aria-hidden': 'true' },
-                h(Glyph, { name: 'refresh', size: 15 })),
-              loadingLocationWeather ? t('refreshing') : t('refresh')))),
-          cityBar,
-          selectError
-            ? h('div', { className: 'lw-notice lw-noticeError lw-noticeStandalone', role: 'alert' },
-              h('span', { className: 'lw-noticeIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'alert', size: 16 })),
-              h('div', { className: 'lw-noticeBody' }, chooseErrorText(selectError, t)))
-            : null,
-          main));
+            })
+            : h(React.Fragment, null,
+              cityBar,
+              selectError
+                ? h('div', { className: 'lw-notice lw-noticeError lw-noticeStandalone', role: 'alert' },
+                  h('span', { className: 'lw-noticeIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'alert', size: 16 })),
+                  h('div', { className: 'lw-noticeBody' }, chooseErrorText(selectError, t)))
+                : null,
+              main)));
+    }
+
+    function SettingsFeedback({ feedback }) {
+      if (!feedback) return null;
+      const error = feedback.tone === 'error';
+      return h('div', {
+        className: `lw-feedback ${error ? 'lw-feedbackError' : 'lw-feedbackSuccess'}`,
+        role: error ? 'alert' : 'status',
+        'aria-live': error ? 'assertive' : 'polite',
+      },
+      h('span', { className: 'lw-feedbackIcon', 'aria-hidden': 'true' },
+        h(Glyph, { name: error ? 'alert' : 'check', size: 16 })),
+      h('span', null, feedback.text));
+    }
+
+    // ---------------------------------------------------------------------
+    // Desktop source + QWeather configuration page
+    // ---------------------------------------------------------------------
+    function SourcesPanel({ t, onStateUpdated }) {
+      const [settings, setSettings] = useState(null);
+      const [loadStatus, setLoadStatus] = useState('loading');
+      const [loadError, setLoadError] = useState(null);
+      const [loadTick, setLoadTick] = useState(0);
+      const [apiHost, setApiHost] = useState('');
+      const [authType, setAuthType] = useState('jwt');
+      const [keyId, setKeyId] = useState('');
+      const [projectId, setProjectId] = useState('');
+      const [developerId, setDeveloperId] = useState('');
+      const [apiKey, setApiKey] = useState('');
+      const [showApiKey, setShowApiKey] = useState(false);
+      const [busy, setBusy] = useState(null);
+      const [feedback, setFeedback] = useState(null);
+      const [confirmClear, setConfirmClear] = useState(false);
+      const [copyState, setCopyState] = useState('idle');
+      const busyRef = useRef(false);
+      const copyTimer = useRef(null);
+      const publicKeyField = useRef(null);
+      const headingRef = useRef(null);
+      const clearButtonRef = useRef(null);
+      const confirmClearRef = useRef(null);
+      const wasConfirming = useRef(false);
+
+      function syncForm(next) {
+        setApiHost(next.apiHost || '');
+        setAuthType(next.authType === 'apikey' ? 'apikey' : 'jwt');
+        setKeyId(next.keyId || '');
+        setProjectId(next.projectId || '');
+        setDeveloperId(next.developerId || '');
+      }
+
+      useEffect(() => {
+        let cancelled = false;
+        setLoadStatus('loading');
+        setLoadError(null);
+        setFeedback(null);
+        setConfirmClear(false);
+        requestJson('/settings').then((data) => {
+          if (cancelled) return;
+          setSettings(data.settings);
+          syncForm(data.settings);
+          setLoadStatus('ready');
+        }).catch((error) => {
+          if (cancelled) return;
+          setLoadError(error);
+          setLoadStatus('error');
+        });
+        return () => { cancelled = true; };
+      }, [loadTick]);
+
+      useEffect(() => () => {
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+      }, []);
+
+      useEffect(() => {
+        try {
+          if (headingRef.current) headingRef.current.focus({ preventScroll: true });
+        } catch {}
+      }, []);
+
+      useEffect(() => {
+        let target = null;
+        if (confirmClear) target = confirmClearRef.current;
+        else if (wasConfirming.current) target = clearButtonRef.current;
+        wasConfirming.current = confirmClear;
+        if (target) {
+          try { target.focus({ preventScroll: true }); } catch {}
+        }
+      }, [confirmClear]);
+
+      function updateDraft(setter, value) {
+        setter(value);
+        if (feedback) setFeedback(null);
+      }
+
+      function applyPayload(data, sync = true) {
+        if (data && data.settings) {
+          setSettings(data.settings);
+          if (sync) syncForm(data.settings);
+        }
+        if (data && data.state && typeof onStateUpdated === 'function') {
+          onStateUpdated(data.state);
+        }
+      }
+
+      async function run(kind, work) {
+        if (busyRef.current) return;
+        busyRef.current = true;
+        setBusy(kind);
+        setFeedback(null);
+        try {
+          await work();
+        } catch (error) {
+          setFeedback({ tone: 'error', text: settingsErrorText(error, t) });
+        } finally {
+          busyRef.current = false;
+          setBusy(null);
+        }
+      }
+
+      async function saveDraft() {
+        const data = await requestJson('/settings', {
+          method: 'POST',
+          body: {
+            apiHost: apiHost.trim(),
+            authType,
+            keyId: keyId.trim(),
+            projectId: projectId.trim(),
+            developerId: developerId.trim(),
+          },
+        });
+        applyPayload(data);
+        return data;
+      }
+
+      async function persistEnteredApiKey() {
+        const nextKey = apiKey.trim();
+        if (!nextKey) return null;
+        const data = await requestJson('/qweather/api-key', {
+          method: 'POST',
+          body: { apiKey: nextKey },
+        });
+        applyPayload(data);
+        setApiKey('');
+        setShowApiKey(false);
+        return data;
+      }
+
+      function handleSaveSettings(event) {
+        if (event && typeof event.preventDefault === 'function') event.preventDefault();
+        void run('settings', async () => {
+          await saveDraft();
+          const savedSecret = authType === 'apikey' && apiKey.trim();
+          if (savedSecret) await persistEnteredApiKey();
+          setFeedback({ tone: 'success', text: savedSecret ? t('settingsAndApiKeySaved') : t('settingsSaved') });
+        });
+      }
+
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        if (authType === 'apikey' && apiKey.trim()) {
+          handleSaveApiKey();
+          return;
+        }
+        handleSaveSettings(event);
+      }
+
+      function handleGenerateKey() {
+        void run('key', async () => {
+          await saveDraft();
+          const data = await requestJson('/qweather/key-pair', { method: 'POST' });
+          applyPayload(data);
+          setCopyState('idle');
+          setFeedback({ tone: 'success', text: t('keyGenerated') });
+        });
+      }
+
+      async function handleCopy() {
+        const pem = settings && settings.publicKeyPem;
+        if (!pem) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(pem);
+            copied = true;
+          }
+        } catch {}
+        if (!copied) {
+          try {
+            if (publicKeyField.current) {
+              publicKeyField.current.focus();
+              publicKeyField.current.select();
+            }
+          } catch {}
+          setFeedback({ tone: 'error', text: t('copyFailed') });
+          return;
+        }
+        setCopyState('copied');
+        setFeedback({ tone: 'success', text: t('copied') });
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(() => { setCopyState('idle'); }, 2000);
+      }
+
+      function handleSaveApiKey() {
+        const nextKey = apiKey.trim();
+        if (!nextKey) {
+          setFeedback({ tone: 'error', text: t('apiKeyRequired') });
+          return;
+        }
+        void run('apiKey', async () => {
+          await saveDraft();
+          await persistEnteredApiKey();
+          setFeedback({ tone: 'success', text: t('apiKeySaved') });
+        });
+      }
+
+      function handleVerify() {
+        void run('verify', async () => {
+          let saved = await saveDraft();
+          if (authType === 'apikey' && apiKey.trim()) {
+            const keyData = await persistEnteredApiKey();
+            if (keyData) saved = keyData;
+          }
+          if (!saved.settings.configured) {
+            setFeedback({ tone: 'error', text: t('verifyNeedsConfig') });
+            return;
+          }
+          const data = await requestJson('/qweather/verify', { method: 'POST' });
+          applyPayload(data);
+          const place = data.place ? ` ${data.place}` : '';
+          setFeedback({ tone: 'success', text: `${t('verifyOk')} ${t('verifyOkDetail')}${place}` });
+        });
+      }
+
+      function handleClear() {
+        void run('clear', async () => {
+          const data = await requestJson('/qweather/clear', { method: 'POST' });
+          applyPayload(data);
+          setApiKey('');
+          setShowApiKey(false);
+          setConfirmClear(false);
+          setCopyState('idle');
+          setFeedback({
+            tone: 'success',
+            text: data.switchedToOpenMeteo ? t('credentialsClearedWithSwitch') : t('credentialsCleared'),
+          });
+        });
+      }
+
+      function switchProvider(provider) {
+        if (!settings || provider === settings.provider) return;
+        if (provider === 'qweather' && !settings.configured) {
+          setFeedback({ tone: 'error', text: t('qweatherSwitchBlocked') });
+          return;
+        }
+        void run('provider', async () => {
+          const data = await requestJson('/provider', {
+            method: 'POST',
+            body: { provider },
+          });
+          applyPayload(data, false);
+          setFeedback({ tone: 'success', text: `${t('sourceSwitched')} ${providerName(provider, t)}` });
+        });
+      }
+
+      const head = h('div', { className: 'lw-sourcesHead' },
+        h('h2', { className: 'lw-sourcesTitle', ref: headingRef, tabIndex: -1 }, t('sourcesTitle')),
+        h('p', { className: 'lw-sourcesSubtitle' }, t('sourcesSubtitle')));
+
+      if (loadStatus === 'loading') {
+        return h('div', { className: 'lw-sources' },
+          head,
+          h('div', { className: 'lw-loadingPanel', role: 'status', 'aria-live': 'polite' },
+            h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }),
+            h('span', null, t('sourcesLoading'))));
+      }
+
+      if (loadStatus === 'error' || !settings) {
+        return h('div', { className: 'lw-sources' },
+          head,
+          h('section', { className: 'lw-errorState', role: 'alert' },
+            h('div', { className: 'lw-errorIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'alert', size: 25 })),
+            h('h2', { className: 'lw-errorTitle' }, t('settingsLoadError')),
+            h('p', { className: 'lw-errorText' }, settingsErrorText(loadError, t)),
+            h('button', {
+              type: 'button',
+              className: 'lw-button',
+              onClick: () => setLoadTick((value) => value + 1),
+            },
+            h('span', { className: 'lw-buttonIcon', 'aria-hidden': 'true' }, h(Glyph, { name: 'refresh', size: 15 })),
+            t('retry'))));
+      }
+
+      const anyBusy = busy !== null;
+      const jwt = authType === 'jwt';
+      const configuredDot = settings.configured ? 'lw-stateDot lw-stateDotOk' : 'lw-stateDot lw-stateDotWarn';
+
+      function sourceCard(provider, artKind) {
+        const active = settings.provider === provider;
+        const qweather = provider === 'qweather';
+        const blocked = qweather && !settings.configured && !active;
+        return h('button', {
+          key: provider,
+          type: 'button',
+          className: active ? 'lw-sourceCard lw-sourceCardActive' : 'lw-sourceCard',
+          'aria-pressed': active ? 'true' : 'false',
+          'aria-disabled': anyBusy || blocked ? 'true' : undefined,
+          onClick: () => switchProvider(provider),
+        },
+        h('span', { className: 'lw-sourceCardTop' },
+          h('span', { className: 'lw-sourceCardIcon', 'aria-hidden': 'true' }, h(WeatherArt, { kind: artKind, size: 34 })),
+          h('span', { className: 'lw-sourceCardTitle' }, providerName(provider, t)),
+          active ? h('span', { className: 'lw-activeBadge' }, t('usingSource')) : null),
+        h('span', { className: 'lw-sourceCardDesc' }, qweather ? t('qweatherDesc') : t('openMeteoDesc')),
+        qweather
+          ? h('span', { className: 'lw-sourceState' },
+            h('span', { className: configuredDot, 'aria-hidden': 'true' }),
+            settings.configured ? t('qweatherConfigured') : t('qweatherNotConfigured'))
+          : null);
+      }
+
+      const saveButton = h('button', {
+        type: jwt ? 'submit' : 'button',
+        className: jwt ? 'lw-button lw-buttonPrimary' : 'lw-button',
+        'aria-disabled': anyBusy ? 'true' : undefined,
+        onClick: jwt ? undefined : handleSaveSettings,
+      },
+      busy === 'settings' ? h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }) : null,
+      busy === 'settings' ? t('saving') : t('saveSettings'));
+
+      const jwtBlock = h('div', { className: 'lw-jwtBlock' },
+        h('div', { className: 'lw-subsection' },
+          h('div', { className: 'lw-subhead' },
+            h('h4', { className: 'lw-subTitle' }, t('jwtKeysTitle')),
+            h('span', { className: 'lw-statusBadge' },
+              h('span', { className: settings.hasPrivateKey ? 'lw-stateDot lw-stateDotOk' : 'lw-stateDot lw-stateDotWarn', 'aria-hidden': 'true' }),
+              settings.hasPrivateKey ? t('privateKeySaved') : t('privateKeyMissing'))),
+          h('p', { className: 'lw-hint' }, t('generateKeyHint')),
+          h('div', { className: 'lw-settingsActions' },
+            h('button', {
+              type: 'button',
+              className: 'lw-button',
+              'aria-disabled': anyBusy ? 'true' : undefined,
+              onClick: handleGenerateKey,
+            },
+            busy === 'key' ? h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }) : null,
+            busy === 'key' ? t('generatingKey') : t('generateKey')),
+            h('button', {
+              type: 'button',
+              className: 'lw-button',
+              'aria-disabled': !settings.publicKeyPem || anyBusy ? 'true' : undefined,
+              onClick: () => { void handleCopy(); },
+            },
+            h('span', { className: 'lw-buttonIcon', 'aria-hidden': 'true' },
+              h(Glyph, { name: copyState === 'copied' ? 'check' : 'copy', size: 15 })),
+            copyState === 'copied' ? t('copied') : t('copyPublicKey'))),
+          h('label', { className: 'lw-field lw-fieldWide' },
+            h('span', { className: 'lw-fieldLabel' }, t('publicKeyLabel')),
+            h('textarea', {
+              ref: publicKeyField,
+              className: 'lw-textarea',
+              readOnly: true,
+              rows: 7,
+              spellCheck: false,
+              value: settings.publicKeyPem || '',
+              placeholder: t('publicKeyPlaceholder'),
+              'aria-label': t('publicKeyLabel'),
+            }))),
+        h('div', { className: 'lw-blockDivider', 'aria-hidden': 'true' }),
+        h('div', { className: 'lw-formGrid' },
+          h('label', { className: 'lw-field' },
+            h('span', { className: 'lw-fieldLabel' }, t('keyId')),
+            h('input', {
+              type: 'text',
+              className: 'lw-input',
+              value: keyId,
+              onChange: (event) => updateDraft(setKeyId, event.target.value),
+              autoComplete: 'off',
+              spellCheck: false,
+              maxLength: 100,
+            })),
+          h('label', { className: 'lw-field' },
+            h('span', { className: 'lw-fieldLabel' }, t('projectId')),
+            h('input', {
+              type: 'text',
+              className: 'lw-input',
+              value: projectId,
+              onChange: (event) => updateDraft(setProjectId, event.target.value),
+              autoComplete: 'off',
+              spellCheck: false,
+              maxLength: 100,
+            })),
+          h('label', { className: 'lw-field' },
+            h('span', { className: 'lw-fieldLabel' }, t('developerId')),
+            h('input', {
+              type: 'text',
+              className: 'lw-input',
+              value: developerId,
+              onChange: (event) => updateDraft(setDeveloperId, event.target.value),
+              placeholder: t('developerIdPlaceholder'),
+              autoComplete: 'off',
+              spellCheck: false,
+              maxLength: 100,
+            }))),
+        h('div', { className: 'lw-settingsActions' }, saveButton));
+
+      const apiKeyBlock = h('div', { className: 'lw-apiKeyBlock' },
+        h('div', { className: 'lw-subhead' },
+          h('h4', { className: 'lw-subTitle' }, t('apiKeyLabel')),
+          h('span', { className: 'lw-statusBadge' },
+            h('span', { className: settings.hasApiKey ? 'lw-stateDot lw-stateDotOk' : 'lw-stateDot lw-stateDotWarn', 'aria-hidden': 'true' }),
+            settings.hasApiKey ? t('apiKeySavedLabel') : t('apiKeyMissingLabel'))),
+        h('div', { className: 'lw-secretRow' },
+          h('input', {
+            type: showApiKey ? 'text' : 'password',
+            className: 'lw-input',
+            value: apiKey,
+            onChange: (event) => updateDraft(setApiKey, event.target.value),
+            placeholder: settings.hasApiKey ? t('apiKeyPlaceholderSaved') : t('apiKeyPlaceholder'),
+            'aria-label': t('apiKeyLabel'),
+            autoComplete: 'new-password',
+            spellCheck: false,
+            maxLength: 300,
+          }),
+          h('button', {
+            type: 'button',
+            className: 'lw-button',
+            'aria-pressed': showApiKey ? 'true' : 'false',
+            disabled: !apiKey,
+            onClick: () => setShowApiKey((value) => !value),
+          }, showApiKey ? t('hide') : t('show'))),
+        h('div', { className: 'lw-settingsActions' },
+          h('button', {
+            type: 'submit',
+            className: 'lw-button lw-buttonPrimary',
+            'aria-disabled': anyBusy ? 'true' : undefined,
+          },
+          busy === 'apiKey' ? h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }) : null,
+          busy === 'apiKey' ? t('savingKey') : t('saveApiKey')),
+          saveButton));
+
+      const clearControls = confirmClear
+        ? h('div', { className: 'lw-confirmClear' },
+          h('p', { className: 'lw-confirmText' }, t('confirmClearText')),
+          h('div', { className: 'lw-confirmActions' },
+            h('button', {
+              ref: confirmClearRef,
+              type: 'button',
+              className: 'lw-button lw-buttonDanger',
+              'aria-disabled': anyBusy ? 'true' : undefined,
+              onClick: handleClear,
+            },
+            busy === 'clear' ? h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }) : null,
+            busy === 'clear' ? t('clearing') : t('confirmClear')),
+            h('button', {
+              type: 'button',
+              className: 'lw-button',
+              'aria-disabled': anyBusy ? 'true' : undefined,
+              onClick: () => setConfirmClear(false),
+            }, t('cancel'))))
+        : h('button', {
+          ref: clearButtonRef,
+          type: 'button',
+          className: 'lw-button lw-buttonDanger',
+          'aria-disabled': anyBusy ? 'true' : undefined,
+          onClick: () => { setFeedback(null); setConfirmClear(true); },
+        }, t('clearCredentials'));
+
+      return h('div', { className: 'lw-sources' },
+        head,
+        h(SettingsFeedback, { feedback }),
+        h('div', { className: 'lw-sourceGrid', role: 'group', 'aria-label': t('sourceChoiceLabel') },
+          sourceCard('open-meteo', 'partly'),
+          sourceCard('qweather', 'rain')),
+        h('section', { className: 'lw-panel lw-settingsPanel', 'aria-label': t('qweatherSettings') },
+          h('div', { className: 'lw-settingsHead' },
+            h('div', null,
+              h('h3', { className: 'lw-settingsTitle' }, t('qweatherSettings')),
+              h('p', { className: 'lw-settingsHint' }, t('qweatherSettingsHint'))),
+            h('span', { className: 'lw-statusBadge', title: t('statusSummaryLabel') },
+              h('span', { className: configuredDot, 'aria-hidden': 'true' }),
+              settings.configured ? t('configuredLabel') : t('notConfiguredLabel'))),
+          h('form', { className: 'lw-settingsForm', onSubmit: handleFormSubmit, noValidate: true },
+            h('label', { className: 'lw-field lw-fieldWide' },
+              h('span', { className: 'lw-fieldLabel' }, t('apiHost')),
+              h('input', {
+                type: 'text',
+                className: 'lw-input',
+                value: apiHost,
+                onChange: (event) => updateDraft(setApiHost, event.target.value),
+                placeholder: 'abcxyz.qweatherapi.com',
+                autoComplete: 'off',
+                spellCheck: false,
+                maxLength: 253,
+              }),
+              h('span', { className: 'lw-fieldHint' }, t('apiHostHint'))),
+            h('div', { className: 'lw-authBlock' },
+              h('div', { className: 'lw-fieldLabel', id: 'lw-auth-label' }, t('authMethod')),
+              h('div', { className: 'lw-segmented', role: 'group', 'aria-labelledby': 'lw-auth-label' },
+                h('button', {
+                  type: 'button',
+                  className: jwt ? 'lw-segment lw-segmentActive' : 'lw-segment',
+                  'aria-pressed': jwt ? 'true' : 'false',
+                  onClick: () => { setAuthType('jwt'); if (feedback) setFeedback(null); },
+                }, t('authJwt')),
+                h('button', {
+                  type: 'button',
+                  className: !jwt ? 'lw-segment lw-segmentActive' : 'lw-segment',
+                  'aria-pressed': !jwt ? 'true' : 'false',
+                  onClick: () => { setAuthType('apikey'); if (feedback) setFeedback(null); },
+                }, t('authApiKey'))),
+              h('p', { className: 'lw-hint' }, jwt ? t('authJwtHint') : t('authApiKeyHint'))),
+            jwt ? jwtBlock : apiKeyBlock,
+            h('div', { className: 'lw-settingsFoot' },
+              h('div', { className: 'lw-verifyRow' },
+                h('button', {
+                  type: 'button',
+                  className: 'lw-button',
+                  'aria-disabled': anyBusy ? 'true' : undefined,
+                  onClick: handleVerify,
+                },
+                busy === 'verify' ? h('span', { className: 'lw-spinner', 'aria-hidden': 'true' }) : null,
+                busy === 'verify' ? t('verifying') : t('verify')),
+                h('p', { className: 'lw-hint lw-verifyHint' }, t('verifyHint'))),
+              h('div', { className: 'lw-dangerRow' }, clearControls),
+              h('p', { className: 'lw-securityNote' }, t('securityNote'))))));
     }
 
     // ---------------------------------------------------------------------
@@ -1220,6 +1959,72 @@ window.__ModuleLoader__.load({
 .lw-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--dsw-alias-brand-primary); transition: width .35s ease; }
 .lw-dayWind { display: flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
 .lw-attribution { margin: 18px 0 0; font-size: 11px; line-height: 1.6; color: var(--dsw-alias-label-secondary); }
+.lw-sources { display: flex; flex-direction: column; gap: 18px; }
+.lw-sourcesHead { display: flex; flex-direction: column; gap: 6px; }
+.lw-sourcesTitle { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 650; letter-spacing: -0.01em; color: var(--dsw-alias-label-primary); }
+.lw-sourcesTitle:focus { outline: none; }
+.lw-sourcesSubtitle { max-width: 760px; margin: 0; font-size: 13px; line-height: 1.7; color: var(--dsw-alias-label-secondary); }
+.lw-loadingPanel { display: flex; align-items: center; gap: 10px; padding: 28px 24px; border-radius: 18px; border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font-size: 13px; }
+.lw-feedback { display: flex; align-items: flex-start; gap: 9px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--dsw-alias-border-l1); background: color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent); color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.lw-feedbackSuccess { background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 9%, transparent); border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 28%, transparent); }
+.lw-feedbackError { background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 25%, transparent); }
+.lw-feedbackIcon { flex: none; display: inline-flex; margin-top: 3px; color: var(--dsw-alias-label-secondary); }
+.lw-feedbackSuccess .lw-feedbackIcon { color: var(--dsw-alias-state-success-primary); }
+.lw-feedbackError .lw-feedbackIcon { color: var(--dsw-alias-state-error-primary); }
+.lw-sourceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lw-sourceCard { appearance: none; display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-width: 0; padding: 17px 19px 16px; font: inherit; text-align: left; color: var(--dsw-alias-label-primary); border: 1px solid var(--dsw-alias-border-l1); border-radius: 18px; background: var(--dsw-alias-bg-layer-1); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.lw-sourceCard:hover:not([aria-disabled="true"]) { border-color: var(--dsw-alias-border-l2); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 4%, var(--dsw-alias-bg-layer-1)); }
+.lw-sourceCard:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+.lw-sourceCard[aria-disabled="true"] { opacity: .58; cursor: default; }
+.lw-sourceCardActive, .lw-sourceCardActive:hover:not([aria-disabled="true"]) { border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 55%, var(--dsw-alias-border-l1)); background: linear-gradient(135deg, color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, var(--dsw-alias-bg-layer-1)) 0%, var(--dsw-alias-bg-layer-1) 62%); }
+.lw-sourceCardTop { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+.lw-sourceCardIcon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 11px; color: var(--dsw-alias-brand-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 10%, transparent); }
+.lw-sourceCardTitle { font-size: 15px; line-height: 1.4; font-weight: 650; }
+.lw-activeBadge { margin-left: auto; display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; line-height: 1; font-weight: 600; white-space: nowrap; color: var(--dsw-alias-label-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent); border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent); }
+.lw-sourceCardDesc { display: block; margin-top: 10px; font-size: 12px; line-height: 1.65; color: var(--dsw-alias-label-secondary); }
+.lw-sourceState { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-secondary); }
+.lw-stateDot { width: 7px; height: 7px; flex: none; border-radius: 50%; }
+.lw-stateDotOk { background: var(--dsw-alias-state-success-primary); }
+.lw-stateDotWarn { background: var(--dsw-alias-state-warn-primary); }
+.lw-sources .lw-panel { margin-top: 0; }
+.lw-settingsPanel { padding: 22px 24px 24px; }
+.lw-settingsHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; }
+.lw-settingsTitle { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 650; color: var(--dsw-alias-label-primary); }
+.lw-settingsHint { max-width: 760px; margin: 5px 0 0; font-size: 12px; line-height: 1.7; color: var(--dsw-alias-label-secondary); }
+.lw-statusBadge { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; flex: none; border-radius: 999px; border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.lw-hint { margin: 0; font-size: 12px; line-height: 1.7; color: var(--dsw-alias-label-secondary); }
+.lw-settingsForm { display: flex; flex-direction: column; gap: 17px; margin-top: 18px; }
+.lw-fieldWide { flex: none; width: 100%; }
+.lw-fieldHint { font-size: 12px; line-height: 1.6; color: var(--dsw-alias-label-secondary); }
+.lw-authBlock { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.lw-segmented { display: inline-flex; align-items: center; gap: 3px; width: fit-content; max-width: 100%; padding: 3px; border-radius: 11px; border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-base); }
+.lw-segment { appearance: none; border: 0; border-radius: 8px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; font-weight: 550; line-height: 1; white-space: nowrap; padding: 8px 14px; min-height: 30px; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.lw-segment:hover { color: var(--dsw-alias-label-primary); background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent); }
+.lw-segment:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+.lw-segmentActive, .lw-segmentActive:hover { color: var(--dsw-alias-label-primary); background: color-mix(in srgb, var(--dsw-alias-brand-primary) 17%, transparent); }
+.lw-jwtBlock, .lw-apiKeyBlock { display: flex; flex-direction: column; gap: 13px; }
+.lw-formGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lw-settingsActions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.lw-blockDivider { height: 1px; margin: 2px 0; background: var(--dsw-alias-border-l1); }
+.lw-subsection { display: flex; flex-direction: column; gap: 10px; }
+.lw-subhead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+.lw-subTitle { margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--dsw-alias-label-primary); }
+.lw-textarea { display: block; width: 100%; min-height: 138px; padding: 11px 12px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.6; resize: vertical; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.lw-textarea:focus { border-color: var(--dsw-alias-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent); }
+.lw-textarea::placeholder { color: var(--dsw-alias-label-secondary); font-family: system-ui, sans-serif; opacity: .8; }
+.lw-secretRow { display: flex; align-items: center; gap: 8px; }
+.lw-secretRow .lw-input { flex: 1 1 auto; min-width: 0; }
+.lw-secretRow .lw-button { flex: none; }
+.lw-settingsFoot { display: flex; flex-direction: column; gap: 13px; padding-top: 16px; border-top: 1px solid var(--dsw-alias-border-l1); }
+.lw-verifyRow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
+.lw-verifyHint { flex: 1 1 260px; min-width: 0; }
+.lw-dangerRow { display: flex; flex-direction: column; gap: 8px; }
+.lw-buttonDanger { color: var(--dsw-alias-state-error-primary); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 32%, var(--dsw-alias-border-l1)); background: transparent; }
+.lw-buttonDanger:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent); border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 50%, var(--dsw-alias-border-l2)); }
+.lw-confirmClear { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 26%, transparent); background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 6%, transparent); }
+.lw-confirmText { flex: 1 1 280px; margin: 0; font-size: 12px; line-height: 1.65; color: var(--dsw-alias-label-primary); }
+.lw-confirmActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lw-securityNote { margin: 0; font-size: 11px; line-height: 1.65; color: var(--dsw-alias-label-secondary); }
 @keyframes lw-spin { to { transform: rotate(360deg); } }
 @keyframes lw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }
 @media (max-width: 960px) {
@@ -1231,7 +2036,9 @@ window.__ModuleLoader__.load({
 @media (max-width: 720px) {
   .lw-root { padding-top: calc(20px + var(--dsh-frame-top-clearance, 0px)); }
   .lw-shell { padding: 0 16px; }
+  .lw-header { flex-wrap: wrap; }
   .lw-subtitle { display: none; }
+  .lw-sourcePill { display: none; }
   .lw-hero { padding: 24px 22px; min-height: 220px; }
   .lw-heroArt { width: 128px; height: 128px; }
   .lw-heroArt > svg { width: 122px; height: 122px; }
@@ -1242,6 +2049,11 @@ window.__ModuleLoader__.load({
   .lw-searchField { flex-basis: 100%; }
   .lw-searchRow .lw-button { width: 100%; }
   .lw-coordForm .lw-button { width: 100%; }
+  .lw-sourceGrid, .lw-formGrid { grid-template-columns: 1fr; }
+  .lw-settingsPanel { padding: 18px 16px 20px; }
+  .lw-secretRow { flex-wrap: wrap; }
+  .lw-secretRow .lw-input { flex-basis: 100%; }
+  .lw-verifyRow .lw-button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lw-root *, .lw-root *::before, .lw-root *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
