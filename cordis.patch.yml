@@ -1,0 +1,5 @@
+- insert:
+    - id: local-weather
+      name: local-weather
+    - id: local-weather-desktop
+      name: local-weather/desktop

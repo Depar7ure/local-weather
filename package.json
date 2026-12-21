@@ -1,0 +1,93 @@
+{
+  "name": "local-weather",
+  "version": "26.1.0",
+  "private": true,
+  "description": "随身天气：dsh-go 原生天气插件，可切换 Open-Meteo 与和风天气，并提供跨平台天气工具核心。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./desktop": "./desktop.js",
+    "./core": "./lib/core/service.js",
+    "./mcp": "./lib/mcp.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "desktop.js",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "随身天气",
+      "en": "Pocket weather"
+    },
+    "icon": "cloud",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "show",
+          "label": {
+            "zh": "天气",
+            "en": "Weather"
+          },
+          "icon": "cloud"
+        }
+      ],
+      "panels": [
+        {
+          "id": "forecast",
+          "title": {
+            "zh": "随身天气",
+            "en": "Pocket weather"
+          },
+          "icon": "cloud",
+          "placement": [
+            "plugin",
+            "features",
+            "session.tab"
+          ]
+        },
+        {
+          "id": "setup",
+          "title": {
+            "zh": "天气数据源",
+            "en": "Weather sources"
+          },
+          "icon": "settings",
+          "placement": [
+            "plugin",
+            "features",
+            "session.tab"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}

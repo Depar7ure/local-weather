@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pocket weather",
+    "description": "Opens a pocket weather page from the DSH Desktop sidebar with current conditions and a three-day forecast. Keeps the dsh-go native panels and the weather_query tool on the shared Open-Meteo / QWeather core."
+  }
+}

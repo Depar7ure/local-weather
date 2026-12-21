@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "随身天气",
+    "description": "在 DSH Desktop 左侧栏打开随身天气页面，查看实况与未来三天预报；同时保留 dsh-go 原生面板和 weather_query 工具，共用 Open-Meteo / 和风天气核心。"
+  }
+}
